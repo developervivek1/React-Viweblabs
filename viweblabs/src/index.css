@@ -1,0 +1,59 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-ink: #101a16;
+  --color-panel: #15241d;
+  --color-panel-raised: #20362b;
+  --color-card: #192820;
+  --color-line: #2c4035;
+  --color-lime: #d9fa74;
+  --color-cream: #f4f4ed;
+  --color-paper: #f2f4ea;
+  --color-mist: #e9ede1;
+  --color-forest: #2f5a3c;
+  --color-sage: #b3c0b6;
+  --color-slate: #566259;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink font-sans text-ink antialiased;
+    text-rendering: geometricPrecision;
+  }
+}
+
+/* Soft multi-stop backgrounds taken from the design. */
+@utility bg-services {
+  background:
+    radial-gradient(260px 200px at 50% 55%, rgb(150 170 125 / 0.14), transparent 100%),
+    radial-gradient(300px 220px at 100% 58%, rgb(150 170 125 / 0.12), transparent 100%),
+    radial-gradient(320px 220px at 0% 58%, rgb(150 170 125 / 0.07), transparent 100%),
+    linear-gradient(
+      180deg,
+      #f4f5ed 0,
+      #f0f3e9 17%,
+      #ecf0e4 31%,
+      #e7ecdf 54%,
+      #dde6d4 80%,
+      #e1e9d9 90%,
+      #e4ebdc 100%
+    );
+}
+
+@utility bg-studio {
+  background:
+    radial-gradient(330px 150px at 85% 14%, rgb(246 248 230 / 0.95), transparent 100%),
+    radial-gradient(760px 390px at 103% 112%, #9bb291 0%, rgb(160 183 150 / 0.55) 40%, transparent 100%),
+    linear-gradient(90deg, #ecefe5 0%, #ebefe3 18%, #e9ede0 35%, #e3e9d9 52%, #e2e9d5 100%);
+}
