@@ -21,7 +21,7 @@ export function Studio() {
             titleClassName="mt-[15px] text-[clamp(34px,3.6vw,50px)] leading-[56px] tracking-[-0.035em]"
             descriptionClassName="mt-[14px] max-w-[545px] text-[17px] leading-[25px] text-slate"
           />
-          <TextLink href="#contact" className="mt-[15px] text-[14px] leading-5 text-forest">
+          <TextLink href="/about" className="mt-[15px] text-[14px] leading-5 text-forest">
             Get to know us
           </TextLink>
         </div>

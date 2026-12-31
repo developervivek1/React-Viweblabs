@@ -6,15 +6,16 @@ export interface LinkItem {
 }
 
 export const navLinks: LinkItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#studio' },
-  { label: 'Services', href: '#services' },
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about' },
+  { label: 'Services', href: '/services' },
+  { label: 'Blog', href: '/blog' },
 ]
 
 export const footerLinks: LinkItem[] = [
   ...navLinks,
-  { label: 'Portfolio', href: '#work' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Portfolio', href: '/#work' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export const contactLines: LinkItem[] = [
@@ -24,6 +25,14 @@ export const contactLines: LinkItem[] = [
 ]
 
 export const location = 'Prayagraj, Uttar Pradesh, India'
+
+// Placeholder URLs: replace each with the ViWebLabs profile address.
+export const socialLinks = [
+  { platform: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/' },
+  { platform: 'x', label: 'X', href: 'https://x.com/' },
+  { platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/' },
+] as const
 
 export const stats = [
   { value: '2017', label: 'In business since' },

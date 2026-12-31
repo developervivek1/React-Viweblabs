@@ -11,11 +11,11 @@ export function CtaBanner() {
           eyebrow="Have a project in mind?"
           title="Let’s build your next website."
           description="Tell us what you need, and we’ll help you figure out the next step."
-          eyebrowClassName="text-ink"
+          eyebrowClassName="font-medium text-ink"
           titleClassName="mt-[3px] text-[clamp(32px,3.7vw,52px)] leading-[62px] tracking-[-0.04em]"
           descriptionClassName="mt-[6px] text-[17px] leading-6 text-[#2f3d24]"
         />
-        <Button href="#contact" variant="dark" size="lg" className="gap-[15px]">
+        <Button href="/contact" variant="dark" size="lg" className="gap-[15px]">
           Start a project
           <Arrow className="text-lime" />
         </Button>

@@ -1,8 +1,19 @@
-const modules = ['Experience', 'Architecture', 'Performance']
-const tags = ['React', 'WordPress', 'Next.js']
-
 /** Decorative "build preview" window shown beside the hero copy. */
-export function BuildPreview() {
+export function BuildPreview({
+  number = '01',
+  label = 'build preview',
+  headline = ['Built to', 'perform.'],
+  modules = ['Experience', 'Architecture', 'Performance'],
+  tags = ['React', 'WordPress', 'Next.js'],
+  footer = 'DESIGN → CODE → LAUNCH',
+}: {
+  number?: string
+  label?: string
+  headline?: [string, string]
+  modules?: string[]
+  tags?: string[]
+  footer?: string
+}) {
   return (
     <div
       aria-hidden="true"
@@ -15,31 +26,31 @@ export function BuildPreview() {
           ))}
         </span>
         <span className="absolute left-[calc(50%+4px)] -translate-x-1/2 whitespace-nowrap max-sm:hidden">
-          viweblabs / build preview
+          viweblabs / {label}
         </span>
-        <span>[ 01 ]</span>
+        <span>[ {number} ]</span>
       </div>
 
       <div className="flex-1 px-[26px] pt-[29px]">
         <div className="flex h-4 items-center justify-between text-[11px] leading-4">
-          <span>FIG 01 / STUDIO SYSTEM</span>
-          <span className="flex gap-[25px]">
-            {[0, 1, 2].map((star) => (
-              <span key={star} className="size-2 bg-lime [clip-path:polygon(50%_0,62%_38%,100%_50%,62%_62%,50%_100%,38%_62%,0_50%,38%_38%)]" />
-            ))}
+          <span>FIG {number} / STUDIO SYSTEM</span>
+          <span className="flex gap-[26px] text-[12px]">
+            <span>+</span>
+            <span className="text-lime">+</span>
+            <span>+</span>
           </span>
         </div>
 
         <div className="mt-[19px] flex h-[171px] overflow-hidden rounded border border-[#4a6450]">
           <div className="min-w-0 flex-1 bg-panel-raised pt-[21px] pl-5">
             <p className="text-[13px] leading-[18px] text-lime">&lt;/&gt;</p>
-            <p className="mt-4 font-sans text-[48px] leading-[46px] font-semibold tracking-[-0.02em] text-paper">
-              Built to
+            <p className="mt-4 font-sans text-[clamp(28px,4vw,48px)] leading-[0.96] font-semibold tracking-[-0.02em] text-paper">
+              {headline[0]}
               <br />
-              perform.
+              {headline[1]}
             </p>
           </div>
-          <div className="w-[131px] shrink-0 pt-[18px] pl-[14px] text-[10px]">
+          <div className="shrink-0 px-[14px] pt-[18px] text-[10px] max-[359px]:hidden">
             <p className="leading-[14px] font-semibold text-lime uppercase">Modules</p>
             <ol className="mt-[19px] leading-[21px] uppercase">
               {modules.map((module, index) => (
@@ -71,7 +82,7 @@ export function BuildPreview() {
       </div>
 
       <div className="flex h-[49px] shrink-0 items-center justify-between border-t border-line pr-[23px] pl-5 text-[10px]">
-        <span>DESIGN → CODE → LAUNCH</span>
+        <span>{footer}</span>
         <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-2.5 text-lime">
           <path d="M1.5 8.5 8.5 1.5M2.8 1.5h5.7v5.7" />
         </svg>

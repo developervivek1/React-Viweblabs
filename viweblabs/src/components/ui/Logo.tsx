@@ -5,7 +5,7 @@ const sizes = {
 
 export function Logo({ size = 'header' }: { size?: keyof typeof sizes }) {
   return (
-    <a href="#home" className="inline-flex items-center gap-[10px]">
+    <a href="/" className="inline-flex items-center gap-[10px]">
       <span
         aria-hidden="true"
         className="flex h-[30px] w-[42px] items-center justify-center rounded bg-lime font-mono text-[13px] font-semibold text-ink"

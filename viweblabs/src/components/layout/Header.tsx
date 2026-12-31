@@ -7,6 +7,9 @@ import { Logo } from '../ui/Logo'
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const path = window.location.pathname.replace(/\/+$/, '') || '/'
+  // Sub-pages such as /blog/<article> keep their parent link highlighted.
+  const isActive = (href: string) => path === href || path.startsWith(`${href}/`)
 
   return (
     <header className="border-b border-line bg-ink">
@@ -28,24 +31,24 @@ export function Header() {
           aria-label="Primary"
           className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-[84px] z-10 flex-col gap-5 border-b border-line bg-ink p-6 md:static md:flex md:flex-row md:items-center md:gap-[35px] md:border-0 md:p-0`}
         >
-          {navLinks.map((link, index) => (
+          {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              aria-current={index === 0 ? 'page' : undefined}
+              aria-current={isActive(link.href) ? 'page' : undefined}
               onClick={() => setOpen(false)}
               className="flex items-center gap-2 text-[14px] leading-5 font-medium text-sage hover:text-paper aria-[current=page]:text-paper"
             >
-              {index === 0 && <span className="size-1.5 rounded-full bg-lime" />}
+              {isActive(link.href) && <span className="size-1.5 rounded-full bg-lime" />}
               {link.label}
             </a>
           ))}
-          <a href="#contact" className="text-[14px] font-medium text-lime md:hidden" onClick={() => setOpen(false)}>
+          <a href="/contact" className="text-[14px] font-medium text-lime md:hidden" onClick={() => setOpen(false)}>
             Contact us
           </a>
         </nav>
 
-        <Button href="#contact" variant="outline" size="lg" className="w-[139px] gap-[17px] !text-[14px] max-md:hidden">
+        <Button href="/contact" variant="outline" size="lg" className="w-[139px] gap-[17px] !text-[14px] max-md:hidden">
           Contact us
           <Arrow direction="down" className="text-lime" />
         </Button>

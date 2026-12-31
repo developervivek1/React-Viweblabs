@@ -20,6 +20,9 @@
   --color-forest: #2f5a3c;
   --color-sage: #b3c0b6;
   --color-slate: #566259;
+  --color-rule: #d7ddd0;
+  --color-rule-strong: #c6d0bf;
+  --color-rule-dark: #607650;
 }
 
 @layer base {

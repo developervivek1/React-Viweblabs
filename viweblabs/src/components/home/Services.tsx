@@ -21,7 +21,7 @@ export function Services() {
             <ServiceCard key={service.title} index={index} {...service} />
           ))}
         </div>
-        <Button href="#contact" variant="dark" size="sm" className="mt-[34px] !h-[45px] gap-[9px]">
+        <Button href="/services" variant="dark" size="sm" className="mt-[34px] !h-[45px] gap-[9px]">
           View all services
           <Arrow />
         </Button>
